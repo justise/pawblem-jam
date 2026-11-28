@@ -57,7 +57,7 @@ const Request = () => {
                     <RequestIntro request={request} />
 
                     {status !== 'sent' && (
-                        <form onSubmit={handleSubmit}>
+                        <form className="request-form" onSubmit={handleSubmit}>
                             {/* Honeypot for bots; hidden from people. */}
                             <input
                                 type="text"

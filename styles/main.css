@@ -1048,7 +1048,7 @@ input {
 }
 
 #content .banner#banner-home {
-    background-image: url(/images/banners/dog13.jpg);
+    background-image: url(/images/banners/dog12.jpg);
 }
 
 #content .banner#banner-jobs {
@@ -1071,8 +1071,10 @@ input {
 }
 
 #content .banner#banner-rates {
-    background-image: url(/images/banners/dog25.jpg);
-    background-image: image-set(url(/images/banners/dog25.webp) type('image/webp'), url(/images/banners/dog25.jpg) type('image/jpeg'));
+    background-image: url(/images/banners/puppy.jpg);
+    background-image: image-set(url(/images/banners/puppy.webp) type('image/webp'), url(/images/banners/puppy.jpg) type('image/jpeg'));
+    /* Keep the puppy's eyes in view when wide screens crop top and bottom */
+    background-position: center 20%;
 }
 
 /* Social Icons */
@@ -1137,7 +1139,7 @@ img#map {
         background-image: url(/images/bannersMobile/dog2.jpg);
     }
     #content .banner#banner-home {
-        background-image: url(/images/bannersMobile/dog13.jpg);
+        background-image: url(/images/bannersMobile/dog12.jpg);
     }
     #content .banner#banner-jobs {
         background-image: url(/images/bannersMobile/dog1.jpg);
@@ -1155,8 +1157,10 @@ img#map {
         background-image: url(/images/bannersMobile/dog24.jpg);
     }
     #content .banner#banner-rates {
-        background-image: url(/images/bannersMobile/dog25.jpg);
-        background-image: image-set(url(/images/bannersMobile/dog25.webp) type('image/webp'), url(/images/bannersMobile/dog25.jpg) type('image/jpeg'));
+        background-image: url(/images/bannersMobile/puppy.jpg);
+        background-image: image-set(url(/images/bannersMobile/puppy.webp) type('image/webp'), url(/images/bannersMobile/puppy.jpg) type('image/jpeg'));
+        /* Narrow screens crop the sides; keep both eyes in view */
+        background-position: 42% center;
     }
 }
 
@@ -1221,6 +1225,140 @@ ul.icon-list li.cat {
     color: #b00020;
     text-align: center;
     font-weight: bold;
+}
+.request-form {
+    --rf-accent: #1a36db;
+    --rf-border: #cdd2e0;
+    --rf-text: #202352;
+    max-width: 900px;
+    margin: 8px auto 40px;
+    padding: 12px 8px 24px;
+    background: #fff;
+    border: 1px solid #e6e8f0;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(32, 35, 82, 0.06);
+}
+.request-form label {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--rf-text);
+    margin: 18px 0 6px;
+}
+.request-form input.text,
+.request-form input.date,
+.request-form select,
+.request-form textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 16px; /* 16px+ stops iOS zooming in on focus */
+    line-height: 1.4;
+    color: var(--rf-text);
+    background-color: #fbfbfd;
+    border: 1px solid var(--rf-border);
+    border-radius: 8px;
+    transition:
+        border-color 0.15s,
+        box-shadow 0.15s,
+        background-color 0.15s;
+}
+.request-form input.text:hover,
+.request-form input.date:hover,
+.request-form select:hover,
+.request-form textarea:hover {
+    border-color: #a9b0c6;
+}
+.request-form input.text:focus,
+.request-form input.date:focus,
+.request-form select:focus,
+.request-form textarea:focus {
+    outline: none;
+    background-color: #fff;
+    border-color: var(--rf-accent);
+    box-shadow: 0 0 0 3px rgba(26, 54, 219, 0.18);
+}
+/* Only flag a required field once someone has typed in it and left it wrong */
+.request-form input.text:user-invalid {
+    border-color: #b00020;
+    box-shadow: 0 0 0 3px rgba(176, 0, 32, 0.12);
+}
+.request-form textarea {
+    height: 150px;
+    resize: vertical;
+}
+.request-form textarea.shorttext {
+    height: 88px;
+}
+.request-form select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23202352' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+.request-form input.date {
+    font-family: inherit;
+}
+/* Gap between the two date fields (they sit in a nested half/half grid,
+   which stacks on phones) */
+@media (min-width: 768px) {
+    .request-form .grid-wrapper .yui3-g-r > .yui3-u-1-2:first-child {
+        padding-right: 6px;
+        box-sizing: border-box;
+    }
+    .request-form .grid-wrapper .yui3-g-r > .yui3-u-1-2:last-child {
+        padding-left: 6px;
+        box-sizing: border-box;
+    }
+}
+.request-form input[type='submit'] {
+    margin: 8px 0 0;
+    min-width: 180px;
+    padding: 13px 32px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    background: var(--rf-accent);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(26, 54, 219, 0.25);
+    transition:
+        background-color 0.15s,
+        transform 0.1s,
+        box-shadow 0.15s;
+}
+.request-form input[type='submit']:hover {
+    background: #142bb0;
+}
+.request-form input[type='submit']:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 4px rgba(26, 54, 219, 0.25);
+}
+.request-form input[type='submit']:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 54, 219, 0.35);
+}
+.request-form input[type='submit']:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.request-form .form-error {
+    margin: 16px 16px 0;
+    padding: 10px 14px;
+    background: #fdecee;
+    border-radius: 8px;
+}
+@media (max-width: 767px) {
+    .request-form {
+        border: 0;
+        box-shadow: none;
+        padding: 0 0 24px;
+    }
 }
 
 /* Intake forms */
